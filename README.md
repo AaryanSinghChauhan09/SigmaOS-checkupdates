@@ -19,33 +19,8 @@ Check for available package updates without installing. Inspired by Arch Linux `
 ./tools-sigmaos.sh install
 ```
 
-## Usage
+## Commands
 
-```bash
-# Check for updates
-sigmaos-checkupdates
+`sigmaos-checkupdates` — Package update checker.
 
-# Verbose output
-sigmaos-checkupdates --verbose
-
-# Custom database path
-sigmaos-checkupdates --dbpath /tmp/testdb
-
-# Only required packages
-sigmaos-checkupdates --unrequired
-```
-
-## Options
-
-| Option | Description |
-|--------|-------------|
-| `-d, --dbpath <path>` | Use alternate pacman database path |
-| `-u, --unrequired` | Only show updates for required packages |
-| `-v, --verbose` | Verbose output |
-| `-h, --help` | Show this help |
-
-## See Also
-
-- [SigmaOS-pacman](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman) - Pacman wrapper
-- [SigmaOS-update-system](https://github.com/AaryanSinghChauhan09/SigmaOS-update-system) - System update manager
-- [SigmaOS-pacman-contrib](https://github.com/AaryanSinghChauhan09/SigmaOS-pacman-contrib) - pacman-contrib utilities
+- `list/download`
