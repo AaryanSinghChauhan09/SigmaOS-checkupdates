@@ -112,7 +112,12 @@ for pkg in $INSTALLED; do
         AVAILABLE_VER=$(pacman -Si "$pkg" 2>/dev/null | grep "^Version" | cut -d':' -f2 | tr -d ' ' || echo "")
 
         if [[ -n "$AVAILABLE_VER" && "$AVAILABLE_VER" != "$INSTALLED_VER" ]]; then
-            UPDATES+=("$pkg $INSTALLED_VER -> $AVAILABLE_VER")
+            # Only report when the sync version is actually newer
+            # (sort -V approximates pacman vercmp for common cases).
+            newer=$(printf '%s\n%s\n' "$INSTALLED_VER" "$AVAILABLE_VER" | sort -V | tail -1)
+            if [[ "$newer" == "$AVAILABLE_VER" ]]; then
+                UPDATES+=("$pkg $INSTALLED_VER -> $AVAILABLE_VER")
+            fi
         fi
     fi
 done
