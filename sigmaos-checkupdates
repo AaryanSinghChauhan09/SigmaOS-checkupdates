@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # sigmaos-checkupdates - Check for available updates without installing
 #
-# Inspired by Arch Linux checkupdates (pacman-contrib)
+
 #
 # Usage: sigmaos-checkupdates [options]
 #
@@ -76,6 +76,12 @@ while [[ $# -gt 0 ]]; do
             ;;
     esac
 done
+
+# Prefer the native SigmaOS pacman engine — single-pass update check
+# with real version comparison instead of per-package pacman calls.
+if [[ "$DBPATH" == "/var/lib/pacman" ]] && command -v sigmaos-pacman >/dev/null 2>&1; then
+    exec sigmaos-pacman checkupdates
+fi
 
 # Check if pacman database exists
 if [[ ! -d "$DBPATH/sync" ]]; then
