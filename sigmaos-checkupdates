@@ -10,6 +10,7 @@
 #   -d, --dbpath <path>    Use alternate pacman database path
 #   -u, --unrequired       Only show updates for required packages
 #   -v, --verbose          Verbose output
+#   --json                 Machine-readable JSON output
 #   -h, --help             Show this help
 
 set -euo pipefail
@@ -28,6 +29,7 @@ err()     { echo -e "${RED}[checkupdates]${RESET} $*" >&2; }
 DBPATH="/var/lib/pacman"
 VERBOSE=false
 UNREQUIRED=false
+JSON=false
 
 usage() {
     cat <<'EOF'
@@ -39,6 +41,7 @@ Options:
   -d, --dbpath <path>    Use alternate pacman database path
   -u, --unrequired       Only show updates for required packages
   -v, --verbose          Verbose output
+  --json                 JSON output: {"updates":[{name,from,to}],"count":N}
   -h, --help             Show this help
 
 Examples:
@@ -63,6 +66,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         -v|--verbose)
             VERBOSE=true
+            shift
+            ;;
+        --json)
+            JSON=true
             shift
             ;;
         -h|--help)
@@ -129,7 +136,26 @@ for pkg in $INSTALLED; do
 done
 
 if [[ ${#UPDATES[@]} -eq 0 ]]; then
-    success "System is up to date"
+    if [[ "$JSON" == true ]]; then
+        echo '{"updates":[],"count":0}'
+    else
+        success "System is up to date"
+    fi
+    exit 0
+fi
+
+if [[ "$JSON" == true ]]; then
+    printf '{"updates":['
+    first=1
+    for update in "${UPDATES[@]}"; do
+        # "pkg ver -> ver" format
+        name="${update%% *}"
+        from="$(echo "$update" | sed 's/.* \(.*\) ->.*/\1/')"
+        to="$(echo "$update" | sed 's/.*-> //')"
+        (( first )) && first=0 || printf ','
+        printf '{"name":"%s","from":"%s","to":"%s"}' "$name" "$from" "$to"
+    done
+    printf '],"count":%d}\n' "${#UPDATES[@]}"
     exit 0
 fi
 
