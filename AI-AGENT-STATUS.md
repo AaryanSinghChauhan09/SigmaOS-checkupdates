@@ -10,14 +10,14 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** Check for available package updates without installing. Inspired by Arch Linux checkupdates from pacman-contrib.
 - **Implementation:** Shell tool(s): sigmaos-checkupdates
 - **Language:** shell · **Maturity:** Stable
-- **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** Fix dead glob guard and wire up --unrequired (2026-12-09)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** test: add smoke tests (syntax, help output, unknown-command rejection) (2026-12-14)
 - **Working tree:** clean
 
 ## Connection status
 
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS-checkupdates.git
-- **Unpushed commits:** 0
+- **Unpushed commits:** 1
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** package_manager
