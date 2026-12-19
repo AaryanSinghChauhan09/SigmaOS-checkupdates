@@ -1,6 +1,6 @@
 ---
 name: sigmaos-checkupdates-maintenance
-description: Maintain SigmaOS-checkupdates (sigmaos): Check for available package updates without installing. Inspired by Arch Linux checkupdates from pacman-contrib.
+description: "Maintain SigmaOS-checkupdates (sigmaos): Check for available package updates without installing. Inspired by Arch Linux checkupdates from pacman-contrib."
 ---
 
 # SigmaOS-checkupdates Maintenance & Parity Skill
