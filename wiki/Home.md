@@ -4,7 +4,7 @@ Check for available package updates without installing. Inspired by Arch Linux c
 
 ## Overview
 
-`SigmaOS-checkupdates` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-checkupdates` — Check for available package updates without installing. Inspired by Arch Linux checkupdates from pacman-contrib. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
