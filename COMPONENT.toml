@@ -8,6 +8,7 @@ kind = "package_manager"
 version = "0.1.0"
 format = "bash"
 id = "sigmaos-checkupdates"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "Check for available package updates without installing. Inspired by Arch Linux checkupdates from pacman-contrib."
 
