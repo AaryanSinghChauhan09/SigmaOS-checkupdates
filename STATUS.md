@@ -61,6 +61,14 @@ Architectural and reliability patterns inspired by mature open-source components
 2. Enforce cryptographic signature + SHA-256/BLAKE3 manifest verification across all build and install pipelines.
 3. Wire reproducible chroot/container builds and QEMU boot/install smoke tests into CI.
 
+### Debian-Track Readiness (Debian/Mint-style stability)
+
+1. **Backend dispatch** — `checkupdates` is a pacman-contrib tool; the
+   Debian equivalent is `apt list --upgradable`. Probe the host backend
+   (via `sigmaos-pm`) instead of assuming Arch.
+2. **Parity upkeep** — mirror output semantics (package count, pending
+   list) across both backends for the notifier UX.
+
 <!-- sigmaos-whats-next:begin -->
 
 ## What's next
